@@ -1,634 +1,471 @@
-<!DOCTYPE HTML>
-<!--
-	Prologue by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
--->
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
-    <title>Ishtiaq Ashiq</title>
     <meta charset="utf-8"/>
+    <title>Ishtiaq Ashiq</title>
     <meta name="description" content="Author: Md. Ishtiaq Ashiq Khan, Personal Website">
-    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=yes"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
     <link rel="icon" href="https://ssl.gstatic.com/atari/images/public/favicon.ico">
-    <!--<link rel="apple-touch-icon" sizes="180x180" href="favicon_package_v0.16/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="favicon_package_v0.16/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="favicon_package_v0.16/faviconV2.ico">
-    <link rel="manifest" href="favicon_package_v0.16/site.webmanifest">
-    <link rel="mask-icon" href="favicon_package_v0.16/safari-pinned-tab.svg" color="#5bbad5">-->
     <meta name="msapplication-TileColor" content="#da532c">
-    <meta name="theme-color" content="#ffffff">
-    <link rel="stylesheet" href="assets/css/main.css"/>
-    <link rel="stylesheet" href="assets/css/ash.css"/>
+    <meta name="theme-color" content="#fbf9f5">
+
+    <!-- Set theme before first paint to prevent flash -->
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem('theme');
+                if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                document.documentElement.setAttribute('data-theme', t);
+            } catch (e) {}
+        })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="assets/css/fontawesome-all.min.css"/>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+    <link rel="stylesheet" href="assets/css/charm.css"/>
 </head>
-<body class="is-preload">
 
-<!-- Header -->
-<div id="header">
+<body>
 
-    <div class="top">
+<!-- Mobile top bar -->
+<div class="topbar">
+    <button class="icon-btn" id="menu-toggle" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">
+        <i class="fas fa-bars"></i>
+    </button>
+    <span class="topbar-name">Ishtiaq Ashiq</span>
+    <button class="icon-btn theme-toggle" aria-label="Toggle dark mode"><i class="fas fa-moon"></i></button>
+</div>
+<div class="scrim" id="scrim"></div>
 
-        <!-- Logo -->
-        <div id="logo">
-            <!--<span class="image avatar48"><img src="images/avatar.jpeg" alt="IA"/></span>-->
-            <h1 id="title">Md. Ishtiaq<br> Ashiq Khan</h1>
-            <p>Research Scientist<br>Meta</p>
+<!-- Sidebar -->
+<aside id="sidebar" class="sidebar">
+    <div class="sidebar-top">
+        <div class="brand">
+            <img class="brand-avatar" src="images/avatar.jpeg" alt="Ishtiaq Ashiq"/>
+            <h1 class="brand-name">Md. Ishtiaq<br>Ashiq Khan</h1>
+            <p class="brand-role">Research Scientist<br><span>Meta</span></p>
         </div>
 
-        <!-- Nav -->
-        <nav id="nav">
+        <nav id="nav" aria-label="Sections">
             <ul>
-                <li><a href="#intro" id="intro-link"><span class="icon solid fa-home">Bio</span></a></li>
-                <li><a href="#news" id="news-link"><span
-                        class="icon solid fa-newspaper">News</span></a></li>
-                <li><a href="#work" id="work-link"><span
-                        class="icon solid fa-briefcase">Work Experience</span></a></li>
-                <li><a href="#education" id="education-link"><span
-                        class="icon solid fa-school">Education</span></a></li>
-                <li><a href="#publications" id="publications-link"><span
-                        class="icon solid fa-blog">Publications</span></a></li>
-                <li><a href="#projects" id="projects-link"><span
-                        class="icon solid fa-project-diagram">Selected Projects</span></a></li>
-                <li><a href="#skills" id="skills-link"><span
-                        class="icon solid fa-asterisk">Skills</span></a></li>
-                <li><a href="#teaching" id="teaching-link"><span
-                        class="icon solid fa-chalkboard-teacher">Teaching</span></a></li>
-                <li><a href="#prof-services" id="prof-services-link"><span
-                        class="icon solid fa-server">Professional Services</span></a></li>
-                <li><a href="#awards" id="awards-link"><span
-                        class="icon solid fa-award">Awards & Achievements</span></a></li>
-                <!-- <li><a href="#contact" id="contact-link"><span class="icon solid fa-envelope">Contact</span></a></li>-->
-
+                <li><a href="#intro"><i class="fas fa-home"></i><span>Bio</span></a></li>
+                <li><a href="#news"><i class="fas fa-newspaper"></i><span>News</span></a></li>
+                <li><a href="#work"><i class="fas fa-briefcase"></i><span>Work Experience</span></a></li>
+                <li><a href="#education"><i class="fas fa-school"></i><span>Education</span></a></li>
+                <li><a href="#publications"><i class="fas fa-book-open"></i><span>Publications</span></a></li>
+                <li><a href="#projects"><i class="fas fa-project-diagram"></i><span>Selected Projects</span></a></li>
+                <li><a href="#skills"><i class="fas fa-asterisk"></i><span>Skills</span></a></li>
+                <li><a href="#teaching"><i class="fas fa-chalkboard-teacher"></i><span>Teaching</span></a></li>
+                <li><a href="#prof-services"><i class="fas fa-server"></i><span>Professional Services</span></a></li>
+                <li><a href="#awards"><i class="fas fa-award"></i><span>Awards &amp; Achievements</span></a></li>
             </ul>
         </nav>
-
     </div>
 
-    <div class="bottom">
-        <!-- Social Icons -->
-        <ul class="icons"><span style="font-size: 1.3em;">Contact</span><br>
-            <li><a target="_blank" aria-label="Resume" href="files/resume_ashiq_academic.pdf"
-            ><i class="ai ai-cv fa-2x"></i></a></li>
-            <li><a aria-label="Email Address" href="mailto:iashiq5@vt.edu" class="icon solid fa-envelope fa-2x"><span
-                    class="label">Email</span></a></li>
-            <li><a target="_blank" aria-label="LinkedIn" href="https://www.linkedin.com/in/ishtiaq-ashiq/"
-                   class="icon brands fa-linkedin fa-2x"><span class="label">LinkedIn</span></a></li>
-            <li><a target="_blank" aria-label="Google Scholar" href="https://scholar.google.com/citations?user=X4jtTKkAAAAJ&hl=en"
-            ><i class="ai ai-google-scholar-square fa-2x"></i></a></li>
-            <li><a target="_blank" aria-label="Github" href="https://github.com/ashiq5" class="icon brands fa-2x fa-github"><span
-                    class="label">Github</span></a>
-            </li>
+    <div class="sidebar-bottom">
+        <p class="contact-label">Contact</p>
+        <ul class="socials">
+            <li><a target="_blank" rel="noopener" aria-label="Resume" title="Resume" href="files/resume_ashiq_academic.pdf"><i class="ai ai-cv"></i></a></li>
+            <li><a aria-label="Email Address" title="Email" href="mailto:iashiq5@vt.edu"><i class="fas fa-envelope"></i></a></li>
+            <li><a target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn" href="https://www.linkedin.com/in/ishtiaq-ashiq/"><i class="fab fa-linkedin"></i></a></li>
+            <li><a target="_blank" rel="noopener" aria-label="Google Scholar" title="Google Scholar" href="https://scholar.google.com/citations?user=X4jtTKkAAAAJ&hl=en"><i class="ai ai-google-scholar"></i></a></li>
+            <li><a target="_blank" rel="noopener" aria-label="Github" title="GitHub" href="https://github.com/ashiq5"><i class="fab fa-github"></i></a></li>
         </ul>
-
+        <button class="theme-switch theme-toggle" aria-label="Toggle dark mode">
+            <i class="fas fa-moon"></i><span class="theme-label">Dark mode</span>
+        </button>
     </div>
-
-</div>
+</aside>
 
 <!-- Main -->
-<div id="main">
+<main id="main">
 
-    <!-- Intro to Ishtiaq Ashiq -->
-    <section id="intro" class="one dark cover">
-        <div class="container">
-            <header>
-                <table>
-                    <tbody>
-                    <tr>
-                        <td><img class="ashiq" src="images/avatar.jpeg" itemprop="image" alt="Avatar"></td>
-                        <td><h3 class="alt">Hi there, this is Ishtiaq! </h3><br>
-                            <p>I received my PhD from Virginia Tech in 2025, advised by <a target="_blank" href="https://taejoong.github.io/">Tijay
-                                Chung</a> and
-                            currently working as a Research Scientist at Meta. My research combines data-driven empirical measurement with qualitative inquiry to understand and
-                            improve the reliability and security of Internet systems.</p>
-                            <p>From a scientific perspective, I empirically measure networked systems at scale to evaluate
-                            how closely real-world deployments align with protocol standards and design assumptions, and
-                            I investigate the root causes of observed deviations. I complement these measurements with
-                            controlled experiments to uncover novel attack vectors and protocol vulnerabilities.
-                            To ground these findings in operational reality, I engage directly with network operators
-                            through qualitative studies to understand how these issues manifest in practice.
-                            Finally, taking an engineering-driven approach, I build and evaluate practical tools and
-                            artifacts that benefit researchers, operators, and policymakers.</p>
-
-                            <!--My PhD research falls under the broad spectrum of Internet Measurement and Security. The overarching goal of my research is to understand and improve the reliability and security of
-                            important Internet systems combining measurement-driven empirical, and qualitative approaches.
-                                internet protocol standards such as email, DNS, and web by identifying misconfigurations,
-                                anomalies, and vulnerabilities combining data-driven, empirical, and qualitative approaches.-->
-
-                                <!--More specifically I do the following:
-                                <ul>
-                                    <li>Design scalable and automated measurement framework to crawl, and store longitudinal data for internet security standards.</li>
-                                    <li>Analyze big data to identify misconfigurations and anomalies in internet protocol standards.</li>
-                                    <li>Explore vulnerabilities in email authentication and transport security protocols like SPF, DMARC, DANE, MTA-STS, etc. through empirical experiments.</li>
-                                    <li>Understand DNSSEC misconfigurations and simplify DNSSEC configuration fixes for DNS operators leveraging LLMs.</li>
-                                </ul>-->
-                                <!--
-                                Highlights
-                                * Proficient in Python, Java, JS and experienced in full-stack web development and API design
-                                * Advanced knowledge of OOP, algorithms, data structures, network security, and relational DBMS
-                                * Strong teamwork skills demonstrated in collaborative research and team projects
-                                * Effective communication skills developed by interacting with students at different levels of expertise while being employed as a university lecturer and graduate teaching assistant
-                                * Have 3 open-source contributions in TextAttack, iRedAPD, and Mail-in-a-Box*.
-                                * Solid knowledge of networking protocols like TCP/IP and direct working knowledge of DNS, DNSSEC, HTTP, and email security extensions like SPF, DMARC, DANE, MTA-STS etc.
-                                -->
-                        </p>
-                        <!--<p><i>I am entering into job market this year and open to industry full-time roles or postdoctoral opportunities. Please feel free to reach out if you have any leads, advice, or connections to relevant opportunities.</i></p>-->
-
-                            <!--Only remaining hurdle is final defense now &#x1f628.-->
-                            </td>
-                    </tr>
-                    </tbody>
-                </table>
-
-                    <!--<p><p>I am currently doing research in the field of network security
-                        and measurement under <a target="_blank" href="https://taejoong.github.io/">
-                            Dr. Taejoong Chung.</a>. Previously, I served as a Lecturer in the Department of Computer Science and
-                        Engineering at United International University, Dhaka, Bangladesh. I completed my
-                        Bachelor's (B.Sc.) from Bangladesh University of Engineering and Technology (BUET)
-                        in October 2018.
-
-                    <p>From 2018 to July 2019, I worked as a Software Engineer in the Design and
-                        Development Department at InfoSapex Limited, Dhaka, Bangladesh.</p>-->
-            </header>
-            <!--<footer>
-                <a href="#portfolio" class="button scrolly">Magna Aliquam</a>
-            </footer>-->
+    <!-- Intro -->
+    <section id="intro" class="section hero">
+        <div class="hero-card reveal">
+            <img class="hero-avatar" src="images/avatar.jpeg" itemprop="image" alt="Avatar">
+            <div class="hero-text">
+                <p class="eyebrow">Internet Measurement &amp; Security</p>
+                <h2 class="hero-title">Hi there, this is Ishtiaq! <span class="wave" aria-hidden="true">👋</span></h2>
+                <div class="hero-chips">
+                    <span class="chip"><i class="fas fa-briefcase"></i> Research Scientist @ Meta</span>
+                    <span class="chip"><i class="fas fa-graduation-cap"></i> PhD, Virginia Tech</span>
+                    <span class="chip"><i class="fas fa-map-marker-alt"></i> New York, USA</span>
+                </div>
+                <p>I received my PhD from Virginia Tech in 2025, advised by <a target="_blank" rel="noopener" href="https://taejoong.github.io/">Tijay
+                    Chung</a> and
+                    currently working as a Research Scientist at Meta. My research combines data-driven empirical measurement with qualitative inquiry to understand and
+                    improve the reliability and security of Internet systems.</p>
+                <p>From a scientific perspective, I empirically measure networked systems at scale to evaluate
+                    how closely real-world deployments align with protocol standards and design assumptions, and
+                    I investigate the root causes of observed deviations. I complement these measurements with
+                    controlled experiments to uncover novel attack vectors and protocol vulnerabilities.
+                    To ground these findings in operational reality, I engage directly with network operators
+                    through qualitative studies to understand how these issues manifest in practice.
+                    Finally, taking an engineering-driven approach, I build and evaluate practical tools and
+                    artifacts that benefit researchers, operators, and policymakers.</p>
+                <!--<p><i>I am entering into job market this year and open to industry full-time roles or postdoctoral opportunities. Please feel free to reach out if you have any leads, advice, or connections to relevant opportunities.</i></p>-->
+                <div class="hero-actions">
+                    <a class="btn btn-primary" target="_blank" rel="noopener" href="files/resume_ashiq_academic.pdf"><i class="ai ai-cv"></i> Résumé</a>
+                    <a class="btn" href="mailto:iashiq5@vt.edu"><i class="fas fa-envelope"></i> Get in touch</a>
+                    <a class="btn" target="_blank" rel="noopener" href="https://scholar.google.com/citations?user=X4jtTKkAAAAJ&hl=en"><i class="ai ai-google-scholar"></i> Scholar</a>
+                </div>
+            </div>
         </div>
     </section>
 
-    <section id="news" class="ten cover">
-        <div class="container">
-            <header>
-                <h2>News</h2>
-            </header>
-            <ul class="pubs-list">
-                                <li>[Jan 2026] Joined Meta as a Research Scientist.</li>
-                                <li>[Nov 2025] Successfully defended my PhD dissertation titled "Improving Internet Security through Empirical and Qualitative Studies of Email and DNS Ecosystem"!</li>
-                                <!--<li>[Oct 2025] I will be joining <i>Meta</i> as a <i>Research Scientist</i> from January 2026.</li>-->
-                                <li>[Sep 2025] Our project on Debugging DNSSEC got accepted for a talk on DNS-OARC 45 workshop.</li>
-                                <li>[Aug 2025] Our paper on DNSSEC got accepted to Internet Measurement Conference (IMC) 2025.</li>
-                                <li>[Jul 2025] I will serve on the Artifact Evaluation Committee at NDSS 2026.</li>
-                                <li>[May 2025] Passed my PhD Research Defense.</li>
-                                <!--<li>[May 2025] I am working on browser optimization</li>-->
-                                <li>[Mar 2025] Our paper on MTA-STS got accepted to Internet Measurement Conference (IMC) 2025.</li>
-                                <li>[Feb 2025] I will serve on the Artifact Evaluation Committee at USENIX Security Symposium 2025.</li>
-                                <!--<li>[Feb 2025] Attended the DNS-OARC 44 workshop</li>-->
-                                <li>[Jan 2025] I will be rejoining <i>Meta</i> as a <i>PhD Software Engineer Intern</i> in Summer 2025.</li>
-                                <li>[Aug 2024] Presented our SPF paper at USENIX Security Symposium 2024.</li>
-                                <li>[May 2024] Passed my PhD Preliminary Exam and officially a PhD candidate now.</li>
-                                <li>[Apr 2024] Our paper on SPF got accepted to USENIX Security Symposium 2024.</li>
-                                <!--<li>[Feb 2024] I will be
-                                joining <i>Meta</i> as a <i>PhD Software Engineer Intern</i> in Summer 2024.</li>
-                                <li>[Dec 2023] Received my MS Along the Way from Virginia Tech.</li>-->
-                                <!--<li>[Sep 2023] Our paper on ROV measurement got accepted to IMC 2023.</li>
-                                <li>[Jun 2023] Our paper on DMARC reporting got accepted to USENIX Security Symposium 2023.</li>
-                                <li>[Apr 2023] I will be teaching the Intermediate Software Design course at Virginia Tech
-                                    in Summer-I 2023.</li>-->
-                            </ul>
-        </div>
+    <!-- News -->
+    <section id="news" class="section">
+        <header class="section-head reveal">
+            <span class="section-icon"><i class="fas fa-newspaper"></i></span>
+            <h2>News</h2>
+        </header>
+        <ul class="news reveal">
+            <li><span class="date">Jan 2026</span><p>Joined Meta as a Research Scientist.</p></li>
+            <li><span class="date">Nov 2025</span><p>Successfully defended my PhD dissertation titled "Improving Internet Security through Empirical and Qualitative Studies of Email and DNS Ecosystem"!</p></li>
+            <!--<li><span class="date">Oct 2025</span><p>I will be joining <i>Meta</i> as a <i>Research Scientist</i> from January 2026.</p></li>-->
+            <li><span class="date">Sep 2025</span><p>Our project on Debugging DNSSEC got accepted for a talk on <a target="_blank" rel="noopener" href="https://indico.dns-oarc.net/event/55/contributions/1184/">DNS-OARC 45 workshop</a>.</p></li>
+            <li><span class="date">Aug 2025</span><p>Our paper on DNSSEC got accepted to Internet Measurement Conference (IMC) 2025.</p></li>
+            <li><span class="date">Jul 2025</span><p>I will serve on the Artifact Evaluation Committee at NDSS 2026.</p></li>
+            <li><span class="date">May 2025</span><p>Passed my PhD Research Defense.</p></li>
+            <li><span class="date">Mar 2025</span><p>Our paper on MTA-STS got accepted to Internet Measurement Conference (IMC) 2025.</p></li>
+            <li><span class="date">Feb 2025</span><p>I will serve on the Artifact Evaluation Committee at USENIX Security Symposium 2025.</p></li>
+            <!--<li><span class="date">Feb 2025</span><p>Attended the DNS-OARC 44 workshop</p></li>-->
+            <li><span class="date">Jan 2025</span><p>I will be rejoining <i>Meta</i> as a <i>PhD Software Engineer Intern</i> in Summer 2025.</p></li>
+            <li><span class="date">Aug 2024</span><p>Presented our SPF paper at USENIX Security Symposium 2024.</p></li>
+            <li><span class="date">May 2024</span><p>Passed my PhD Preliminary Exam and officially a PhD candidate now.</p></li>
+            <li><span class="date">Apr 2024</span><p>Our paper on SPF got accepted to USENIX Security Symposium 2024.</p></li>
+            <!--<li><span class="date">Feb 2024</span><p>I will be joining <i>Meta</i> as a <i>PhD Software Engineer Intern</i> in Summer 2024.</p></li>
+            <li><span class="date">Dec 2023</span><p>Received my MS Along the Way from Virginia Tech.</p></li>
+            <li><span class="date">Sep 2023</span><p>Our paper on ROV measurement got accepted to IMC 2023.</p></li>
+            <li><span class="date">Jun 2023</span><p>Our paper on DMARC reporting got accepted to USENIX Security Symposium 2023.</p></li>
+            <li><span class="date">Apr 2023</span><p>I will be teaching the Intermediate Software Design course at Virginia Tech in Summer-I 2023.</p></li>-->
+        </ul>
     </section>
 
     <!-- Work Experience -->
-    <section id="work" class="two cover">
-        <div class="container">
-            <header>
-                <h2>Work Experience</h2>
-            </header>
-            <ul class="pubs-list">
-                <li class="pubs-heading"><h4>Research Scientist (Jan '26 - Present)</h4></li>
-                <ul class="job-element-list">
-                    <li class="pubs-element">
-                        Messenger Performance and Reliability<br>
-                        Meta, New York, USA<br>
-                    </li>
-                </ul>
-            </ul>
-            <ul class="pubs-list">
-                <li class="pubs-heading"><h4>Graduate Teaching Assistant (Spring '23, Fall '24, Fall '25)</h4></li>
-                <ul class="job-element-list">
-                    <li class="pubs-element">
-                        Department of Computer Science and Applications<br>
-                        Virginia Tech, Blacksburg, VA, USA<br>
-                    </li>
-                </ul>
-            </ul>
-            <ul class="pubs-list">
-                <li class="pubs-heading"><h4>PhD Software Engineer Intern (May - Aug '24, May - Aug '25)</h4></li>
-                <ul class="job-element-list">
-                    <li class="pubs-element">
-                        Browser Core Infrastructure<br>
-                        Meta, New York, USA<br>
-                    </li>
-                    <!--<li class="active">
-                        Developed a custom plugin in Flipper for FB4A's in-app browser (Chromium) development and debugging leading to a 30% decrease in development time for relevant modulesDeveloped a custom plugin in Flipper for FB4A's in-app browser (Chromium) development and debugging leading to a 30% decrease in development time for relevant modules
-                    </li>-->
-                </ul>
-            </ul>
-            <ul class="pubs-list">
-                <li class="pubs-heading"><h4>Graduate Research Assistant (Jan '21 - May '25)</h4></li>
-                <ul class="job-element-list">
-                    <li class="pubs-element">
-                        Department of Computer Science and Applications<br>
-                        Virginia Tech, Blacksburg, VA, USA<br>
-                    </li>
-                </ul>
-            </ul>
-            <ul class="pubs-list">
-                <li class="pubs-heading"><h4>Instructor (May '23 - Jun '23)</h4></li>
-                <ul class="job-element-list">
-                    <li class="pubs-element">
-                        Department of Computer Science and Applications<br>
-                        Virginia Tech, Blacksburg, VA, USA<br>
-                    </li>
-                </ul>
-            </ul>
-            <ul class="pubs-list">
-                <li class="pubs-heading"><h4>Lecturer (Jul '19 - Dec '20)</h4></li>
-                <ul class="job-element-list">
-                    <li class="pubs-element">
-                        Department of Computer Science and Engineering<br>
-                        United International University, Dhaka, Bangladesh<br>
-                    </li>
-                </ul>
-            </ul>
-            <ul class="pubs-list">
-                <li class="pubs-heading"><h4>Software Engineer (Nov '18 - Jul '19)</h4></li>
-                <ul class="job-element-list">
-                    <li class="pubs-element">
-                        InfoSapex Limited, Dhaka, Bangladesh<br>
-                    </li>
-                </ul>
-            </ul>
-        </div>
+    <section id="work" class="section">
+        <header class="section-head reveal">
+            <span class="section-icon"><i class="fas fa-briefcase"></i></span>
+            <h2>Work Experience</h2>
+        </header>
+        <ol class="timeline">
+            <li class="reveal">
+                <div class="tl-head"><h3>Research Scientist</h3><span class="when">Jan '26 - Present</span></div>
+                <p>Messenger Performance and Reliability</p>
+                <p class="muted">Meta, New York, USA</p>
+            </li>
+            <li class="reveal">
+                <div class="tl-head"><h3>Graduate Teaching Assistant</h3><span class="when">Spring '23, Fall '24, Fall '25</span></div>
+                <p>Department of Computer Science and Applications</p>
+                <p class="muted">Virginia Tech, Blacksburg, VA, USA</p>
+            </li>
+            <li class="reveal">
+                <div class="tl-head"><h3>PhD Software Engineer Intern</h3><span class="when">May - Aug '24, May - Aug '25</span></div>
+                <p>Browser Core Infrastructure</p>
+                <p class="muted">Meta, New York, USA</p>
+            </li>
+            <li class="reveal">
+                <div class="tl-head"><h3>Graduate Research Assistant</h3><span class="when">Jan '21 - May '25</span></div>
+                <p>Department of Computer Science and Applications</p>
+                <p class="muted">Virginia Tech, Blacksburg, VA, USA</p>
+            </li>
+            <li class="reveal">
+                <div class="tl-head"><h3>Instructor</h3><span class="when">May '23 - Jun '23</span></div>
+                <p>Department of Computer Science and Applications</p>
+                <p class="muted">Virginia Tech, Blacksburg, VA, USA</p>
+            </li>
+            <li class="reveal">
+                <div class="tl-head"><h3>Lecturer</h3><span class="when">Jul '19 - Dec '20</span></div>
+                <p>Department of Computer Science and Engineering</p>
+                <p class="muted">United International University, Dhaka, Bangladesh</p>
+            </li>
+            <li class="reveal">
+                <div class="tl-head"><h3>Software Engineer</h3><span class="when">Nov '18 - Jul '19</span></div>
+                <p class="muted">InfoSapex Limited, Dhaka, Bangladesh</p>
+            </li>
+        </ol>
     </section>
 
-    <!-- Educational Background -->
-    <section id="education" class="three cover">
-        <div class="container">
-            <header>
-                <h2>Education</h2>
-            </header>
-            <ul class="pubs-list">
-                <li class="pubs-heading">
-                    <h4>PhD in Computer Science, Virginia Tech, Jan '21 - Nov '25</h4>
-                </li>
-                <li class="pubs-heading">
-                    <h4>MSc in Computer Science, Virginia Tech, 2023</h4>
-                </li>
-                <li class="pubs-heading">
-                    <h4>BSc in Computer Science, Bangladesh University of Engineering & Technology (BUET), 2018</h4>
-                </li>
-            </ul>
-            <!--<ul class="pubs-list">
-                <li class="pubs-heading"><h4>Virginia Tech</h4></li>
-                <ul class="job-element-list">
-                    <li class="pubs-element">
-                        PhD in Computer Science, Virginia Tech, Jan '21 - Present<br><br>
-                        MSc in Computer Science and Applications, Jan '21 - Dec '23
-                    </li>
-                </ul>
-            </ul>
-            <ul class="pubs-list">
-                <li class="pubs-heading"><h4>Virginia Tech</h4></li>
-                <ul class="job-element-list">
-                    <li class="pubs-element">
-                        MSc in Computer Science and Applications, Jan '21 - Dec '23<br>
-                    </li>
-                </ul>
-            </ul>
-            <ul class="pubs-list">
-                <li class="pubs-heading"><h4>Bangladesh University of Engineering & Technology (BUET)</h4></li>
-                <ul class="job-element-list">
-                    <li class="pubs-element">
-                        BSc in Computer Science and Engineering, Jul '14 - Oct '18<br>
-                    </li>
-                </ul>
-            </ul>-->
-            <!--<ul class="pubs-list">
-                <li class="pubs-heading"><h4>Notre Dame College</h4></li>
-                <ul class="job-element-list">
-                    <li class="pubs-element">
-                        Higher Secondary Certificate Examination (HSC), 2013<br>
-                    </li>
-                </ul>
-            </ul>-->
+    <!-- Education -->
+    <section id="education" class="section">
+        <header class="section-head reveal">
+            <span class="section-icon"><i class="fas fa-school"></i></span>
+            <h2>Education</h2>
+        </header>
+        <div class="edu-grid">
+            <div class="card edu reveal">
+                <span class="edu-icon"><i class="fas fa-graduation-cap"></i></span>
+                <h3>PhD in Computer Science</h3>
+                <p>Virginia Tech</p>
+                <span class="when">Jan '21 - Nov '25</span>
+            </div>
+            <div class="card edu reveal">
+                <span class="edu-icon"><i class="fas fa-scroll"></i></span>
+                <h3>MSc in Computer Science</h3>
+                <p>Virginia Tech</p>
+                <span class="when">2023</span>
+            </div>
+            <div class="card edu reveal">
+                <span class="edu-icon"><i class="fas fa-university"></i></span>
+                <h3>BSc in Computer Science</h3>
+                <p>Bangladesh University of Engineering &amp; Technology (BUET)</p>
+                <span class="when">2018</span>
+            </div>
         </div>
     </section>
 
     <!-- Publications -->
-    <section id="publications" class="four cover">
-        <div class="container">
+    <!--
+        To attach a talk link for a presented paper, replace TALK_URL with the video/talk URL and uncomment the Talk button:
+        <a class="btn btn-sm btn-talk" target="_blank" rel="noopener" href="TALK_URL"><i class="fas fa-play-circle"></i> Talk</a>
+    -->
+    <section id="publications" class="section">
+        <header class="section-head reveal">
+            <span class="section-icon"><i class="fas fa-book-open"></i></span>
+            <h2>Publications</h2>
+        </header>
 
-            <header>
-                <h2>Publications</h2>
-            </header>
+        <div class="pub-year reveal"><span>2025</span></div>
+        <article class="card pub reveal">
+            <span class="venue">IMC '25</span>
+            <h3>Decoding DNSSEC Errors at Scale: An Automated DNSSEC Error Resolution Framework using Insights from DNSViz Logs</h3>
+            <p class="authors"><b>Md. Ishtiaq Ashiq</b>, Olivier Hureau, Casey Deccio, and Taejoong Chung</p>
+            <p class="where">In <i>Proceedings of the ACM Internet Measurement Conference (IMC '25)</i>, Madison, WI, USA, Oct 2025</p>
+            <div class="pub-links">
+                <a class="btn btn-sm" target="_blank" rel="noopener" href="https://taejoong.github.io/files/publications/ashiq-2025-dnssec.pdf"><i class="fas fa-file-pdf"></i> Paper</a>
+                <a class="btn btn-sm btn-talk" target="_blank" rel="noopener" href="https://indico.dns-oarc.net/event/55/contributions/1184/"><i class="fas fa-play-circle"></i> Talk (DNS-OARC 45)</a>
+            </div>
+        </article>
+        <article class="card pub reveal">
+            <span class="venue">IMC '25</span>
+            <h3>Unraveling the Complexities of MTA-STS Deployment and Management in Securing Email</h3>
+            <p class="authors"><b>Md. Ishtiaq Ashiq</b>, Tobias Fiebig, and Taejoong Chung</p>
+            <p class="where">In <i>Proceedings of the ACM Internet Measurement Conference (IMC '25)</i>, Madison, WI, USA, Oct 2025</p>
+            <div class="pub-links">
+                <a class="btn btn-sm" target="_blank" rel="noopener" href="https://taejoong.github.io/files/publications/ashiq-2025-mtasts.pdf"><i class="fas fa-file-pdf"></i> Paper</a>
+                <!--<a class="btn btn-sm btn-talk" target="_blank" rel="noopener" href="TALK_URL"><i class="fas fa-play-circle"></i> Talk</a>-->
+            </div>
+        </article>
 
-            <ul class="pubs-list">
-                <li class="pubs-heading"><h4>2025</h4></li>
-                <ul class="pubs-element-list">
-                    <li class="pubs-element">
-                        <b>Decoding DNSSEC Errors at Scale: An Automated DNSSEC Error Resolution Framework using Insights from DNSViz Logs</b> (<a target="_blank"
-                                                                                        href="https://taejoong.github.io/files/publications/ashiq-2025-dnssec.pdf">Paper</a>) <br>
-                        <b>Md. Ishtiaq Ashiq</b>, Olivier Hureau, Casey Deccio, and Taejoong Chung<br>
-                        In <i>Proceedings of the ACM Internet Measurement Conference (IMC '25)</i>, Madison, WI,
-                        USA, Oct 2025<br>
-                    </li>
-                </ul>
-                <ul class="pubs-element-list">
-                    <li class="pubs-element">
-                        <b>Unraveling the Complexities of MTA-STS Deployment and Management in Securing Email</b> (<a target="_blank"
-                                                                                        href="https://taejoong.github.io/files/publications/ashiq-2025-mtasts.pdf">Paper</a>)<br>
-                        <b>Md. Ishtiaq Ashiq</b>, Tobias Fiebig, and Taejoong Chung<br>
-                        In <i>Proceedings of the ACM Internet Measurement Conference (IMC '25)</i>, Madison, WI,
-                        USA,
-                        Oct 2025<br>
-                    </li>
-                </ul>
-                <li class="pubs-heading"><h4>2024</h4></li>
-                <ul class="pubs-element-list">
-                    <li class="pubs-element">
-                        <b>SPF Beyond the Standard: Management and Operational Challenges in Practice and Practical Recommendations</b> (<a target="_blank"
-                                                                                        href="https://www.usenix.org/system/files/usenixsecurity24-ashiq.pdf">Paper</a>)<br>
-                        <b>Md. Ishtiaq Ashiq</b>, Weitong Li, Tobias Fiebig, and Taejoong Chung<br>
-                        In <i>Proceedings of the USENIX Security Symposium (USENIX '24)</i>, Philadelphia, PA,
-                        USA,
-                        Aug 2024<br>
-                    </li>
-                </ul>
-                <li class="pubs-heading"><h4>2023</h4></li>
-                <ul class="pubs-element-list">
-                    <li class="pubs-element">
-                        <b>RoVista: Measuring and Understanding the Route Origin Validation (ROV) in RPKI</b> (<a target="_blank"
-                                                                                        href="https://taejoong.github.io/publications/li-2023-rov.pdf">Paper</a>)<br>
-                        Weitong Li, Zhexiao Lin, <b>Md. Ishtiaq Ashiq</b>, Emile Aben, Romain Fontugne, Amreesh Phokeer, and Taejoong Chung
-                        <br>
-                        In <i>Proceedings of the ACM Internet Measurement Conference (IMC '23)</i>, Montreal, Canada, October 2023
-                    </li>
-                    <li class="pubs-element">
-                        <b>You’ve Got Report: Measurement and Security Implications of DMARC Reporting</b> (<a target="_blank"
-                                                                                        href="files/dmarc_usenix23.pdf">Paper</a>)<br>
-                        <b>Md. Ishtiaq Ashiq</b>, Weitong Li, Tobias Fiebig, and Taejoong Chung<br>
-                        In <i>Proceedings of the USENIX Security Symposium (USENIX '23)</i>, Anaheim, CA,
-                        USA,
-                        Aug 2023<br>
-                    </li>
-                    <li class="pubs-element">
-                        <b>Measuring TTL Violation of DNS Resolvers in the Wild</b> (<a target="_blank"
-                                                                                        href="https://taejoong.github.io/publications/bhowmick-2023-dns.pdf">Paper</a>)
-                        <br>
-                        Protick Bhowmick, <b>Md. Ishtiaq Ashiq</b>, Casey Deccio, and Taejoong Chung <br>
-                        In <i>Proceedings of the Passive and Active Measurement Conference (PAM '23)</i>, Virtual, Mar
-                        2023
-                    </li>
-                </ul>
-            </ul>
+        <div class="pub-year reveal"><span>2024</span></div>
+        <article class="card pub reveal">
+            <span class="venue">USENIX Security '24</span>
+            <h3>SPF Beyond the Standard: Management and Operational Challenges in Practice and Practical Recommendations</h3>
+            <p class="authors"><b>Md. Ishtiaq Ashiq</b>, Weitong Li, Tobias Fiebig, and Taejoong Chung</p>
+            <p class="where">In <i>Proceedings of the USENIX Security Symposium (USENIX '24)</i>, Philadelphia, PA, USA, Aug 2024</p>
+            <div class="pub-links">
+                <a class="btn btn-sm" target="_blank" rel="noopener" href="https://www.usenix.org/system/files/usenixsecurity24-ashiq.pdf"><i class="fas fa-file-pdf"></i> Paper</a>
+                <a class="btn btn-sm btn-talk" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=rAlEATNghME"><i class="fas fa-play-circle"></i> Talk</a>
+            </div>
+        </article>
 
-            <ul class="pubs-list">
-                <li class="pubs-heading"><h4>2022</h4></li>
-                <ul class="pubs-element-list">
-                    <li class="pubs-element">
-                        <b>Under the Hood of DANE Mismanagement in SMTP</b> (<a target="_blank"
-                                                                                href="https://www.usenix.org/system/files/sec22summer_lee.pdf">Paper</a>)
-                        <br>
-                        Hyeonmin Lee, <b>Md. Ishtiaq Ashiq</b>, Moritz Muller, Roland van Rijswijk-Deij, Taekyoung Kwon,
-                        and Taejoong Chung <br>
-                        In <i>Proceedings of the USENIX Security Symposium (USENIX '22)</i>, Boston, USA,
-                        Aug 2022
-                    </li>
-                </ul>
-            </ul>
+        <div class="pub-year reveal"><span>2023</span></div>
+        <article class="card pub reveal">
+            <span class="venue">IMC '23</span>
+            <h3>RoVista: Measuring and Understanding the Route Origin Validation (ROV) in RPKI</h3>
+            <p class="authors">Weitong Li, Zhexiao Lin, <b>Md. Ishtiaq Ashiq</b>, Emile Aben, Romain Fontugne, Amreesh Phokeer, and Taejoong Chung</p>
+            <p class="where">In <i>Proceedings of the ACM Internet Measurement Conference (IMC '23)</i>, Montreal, Canada, October 2023</p>
+            <div class="pub-links">
+                <a class="btn btn-sm" target="_blank" rel="noopener" href="https://taejoong.github.io/publications/li-2023-rov.pdf"><i class="fas fa-file-pdf"></i> Paper</a>
+            </div>
+        </article>
+        <article class="card pub reveal">
+            <span class="venue">USENIX Security '23</span>
+            <h3>You’ve Got Report: Measurement and Security Implications of DMARC Reporting</h3>
+            <p class="authors"><b>Md. Ishtiaq Ashiq</b>, Weitong Li, Tobias Fiebig, and Taejoong Chung</p>
+            <p class="where">In <i>Proceedings of the USENIX Security Symposium (USENIX '23)</i>, Anaheim, CA, USA, Aug 2023</p>
+            <div class="pub-links">
+                <a class="btn btn-sm" target="_blank" rel="noopener" href="files/dmarc_usenix23.pdf"><i class="fas fa-file-pdf"></i> Paper</a>
+                <a class="btn btn-sm btn-talk" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=EhxFQdrKC-s&t=1s"><i class="fas fa-play-circle"></i> Talk</a>
+            </div>
+        </article>
+        <article class="card pub reveal">
+            <span class="venue">PAM '23</span>
+            <h3>Measuring TTL Violation of DNS Resolvers in the Wild</h3>
+            <p class="authors">Protick Bhowmick, <b>Md. Ishtiaq Ashiq</b>, Casey Deccio, and Taejoong Chung</p>
+            <p class="where">In <i>Proceedings of the Passive and Active Measurement Conference (PAM '23)</i>, Virtual, Mar 2023</p>
+            <div class="pub-links">
+                <a class="btn btn-sm" target="_blank" rel="noopener" href="https://taejoong.github.io/publications/bhowmick-2023-dns.pdf"><i class="fas fa-file-pdf"></i> Paper</a>
+            </div>
+        </article>
 
-            <ul class="pubs-list">
-                <li class="pubs-heading"><h4>2021</h4></li>
-                <ul class="pubs-element-list">
-                    <li class="pubs-element">
-                        <b>Measurement and Analysis of Automated Certificate Reissuance</b> (<a target="_blank"
-                                                                                                href="https://link.springer.com/chapter/10.1007/978-3-030-72582-2_10">Paper</a>)<br>
-                        Olamide Omolola, Richard Roberts, <b>Md. Ishtiaq Ashiq</b>, Taejoong Chung, Dave Levin, and Alan
-                        Mislove<br>
-                        In <i>Proceedings of the Passive and Active Measurement Conference (PAM '21)</i>, Virtual, Mar
-                        2021
-                        <br>
-                    </li>
-                </ul>
-            </ul>
+        <div class="pub-year reveal"><span>2022</span></div>
+        <article class="card pub reveal">
+            <span class="venue">USENIX Security '22</span>
+            <h3>Under the Hood of DANE Mismanagement in SMTP</h3>
+            <p class="authors">Hyeonmin Lee, <b>Md. Ishtiaq Ashiq</b>, Moritz Muller, Roland van Rijswijk-Deij, Taekyoung Kwon, and Taejoong Chung</p>
+            <p class="where">In <i>Proceedings of the USENIX Security Symposium (USENIX '22)</i>, Boston, USA, Aug 2022</p>
+            <div class="pub-links">
+                <a class="btn btn-sm" target="_blank" rel="noopener" href="https://www.usenix.org/system/files/sec22summer_lee.pdf"><i class="fas fa-file-pdf"></i> Paper</a>
+            </div>
+        </article>
 
-            <ul class="pubs-list">
-                <li class="pubs-heading"><h4>2019</h4></li>
-                <ul class="pubs-element-list">
-                    <li class="pubs-element">
-                        <b>Domain Flux based DGA Botnet Detection Using Feedforward Neural Network</b> (<a
-                            target="_blank"
-                            href="http://mshohrabhossain.buet.ac.bd/pub/19-MILCOM-Botnet-Camera.pdf">Paper</a>)<br>
-                        <b>Md. Ishtiaq Ashiq</b>, Protick Bhowmick, Md. Shohrab Hossain and Husnu S. Narman<br>
-                        In <i>IEEE Military Communications Conference (MILCOM '19)</i>, Norfolk, VA, USA, Nov 2019 <br>
-                    </li>
-                </ul>
-            </ul>
-        </div>
+        <div class="pub-year reveal"><span>2021</span></div>
+        <article class="card pub reveal">
+            <span class="venue">PAM '21</span>
+            <h3>Measurement and Analysis of Automated Certificate Reissuance</h3>
+            <p class="authors">Olamide Omolola, Richard Roberts, <b>Md. Ishtiaq Ashiq</b>, Taejoong Chung, Dave Levin, and Alan Mislove</p>
+            <p class="where">In <i>Proceedings of the Passive and Active Measurement Conference (PAM '21)</i>, Virtual, Mar 2021</p>
+            <div class="pub-links">
+                <a class="btn btn-sm" target="_blank" rel="noopener" href="https://link.springer.com/chapter/10.1007/978-3-030-72582-2_10"><i class="fas fa-file-pdf"></i> Paper</a>
+            </div>
+        </article>
+
+        <div class="pub-year reveal"><span>2019</span></div>
+        <article class="card pub reveal">
+            <span class="venue">MILCOM '19</span>
+            <h3>Domain Flux based DGA Botnet Detection Using Feedforward Neural Network</h3>
+            <p class="authors"><b>Md. Ishtiaq Ashiq</b>, Protick Bhowmick, Md. Shohrab Hossain and Husnu S. Narman</p>
+            <p class="where">In <i>IEEE Military Communications Conference (MILCOM '19)</i>, Norfolk, VA, USA, Nov 2019</p>
+            <div class="pub-links">
+                <a class="btn btn-sm" target="_blank" rel="noopener" href="http://mshohrabhossain.buet.ac.bd/pub/19-MILCOM-Botnet-Camera.pdf"><i class="fas fa-file-pdf"></i> Paper</a>
+                <!--<a class="btn btn-sm btn-talk" target="_blank" rel="noopener" href="TALK_URL"><i class="fas fa-play-circle"></i> Talk</a>-->
+            </div>
+        </article>
     </section>
 
-    <!-- Publications -->
-    <section id="projects" class="five cover">
-        <div class="container">
-            <header>
-                <h2>Selected Projects</h2>
-            </header>
-
-            <ul class="pubs-list">
-                <ul class="pubs-element-list">
-                    <li class="pubs-element">
-                        <b>Revisiting the NXNS Attack (2022)</b> (<a target="_blank"
-                                                              href="https://drive.google.com/file/d/1kuTSIHuNUYxmIKbR6MsSg3znMqx55mCP/view">Report</a>)<br>
-                        <b>Developed a scalable technique to measure patches for the attack in local resolvers leveraging BrightData proxy network.</b><br>
-                    </li>
-                    <!--<li class="pubs-element">
-                        <b>Understanding DNSSEC Debugging Patterns using DNSViz (2021)</b> (<a target="_blank"
-                                                                                        href="https://indico.dns-oarc.net/event/40/contributions/891/attachments/857/1555/DNS-OARC-final.pdf">Slide</a>)<br>
-                        <b>Md. Ishtiaq Ashiq</b>, Casey Deccio, and Taejoong Chung<br>
-                        Presented in <i>36th DNS-OARC Workshop</i>, Virtual, Nov 2021
-                        <br>
-                    </li>-->
-                    <li class="pubs-element">
-                        <b>Transferability of Adversarial Training in Text Domain (2021)</b> (<a target="_blank"
-                            href="https://github.com/Ashiq5/AdvTrainingExperiment">Code</a>)<br>
-                        <b>Conducted a study to check transferability of adversarial training across popular adversarial frameworks; Framework: PyTorch.</b>
-                        <br>
-                    </li>
-                    <li class="pubs-element">
-                        <b>Robustness Analysis of a Web Honeypot (2021)</b> (<a target="_blank"
-                            href="https://drive.google.com/file/d/1-FuDy-8xTE2TCRVV2RDuusnhAiLdgMeO/view?usp=sharing">Report</a>)<br>
-                        <b>Demonstrated common web vulnerabilities in a popular web honeypot framework (SNARE-TANNER).</b>
-                        <br>
-                    </li>
-                    <!--
-{#                    <li class="pubs-element">#}
-{#                        <b>Mechanical Grabber (2017) #}
-{#                            (<a target="_blank" href="https://www.youtube.com/watch?v=FnrCn-7XOmE&ab_channel=Protickbhowmick">Video</a>) </b>#}
-{#                    </li>#}
--->
-                </ul>
-            </ul>
+    <!-- Selected Projects -->
+    <section id="projects" class="section">
+        <header class="section-head reveal">
+            <span class="section-icon"><i class="fas fa-project-diagram"></i></span>
+            <h2>Selected Projects</h2>
+        </header>
+        <div class="project-grid">
+            <article class="card project reveal">
+                <span class="when">2022</span>
+                <h3>Revisiting the NXNS Attack</h3>
+                <p>Developed a scalable technique to measure patches for the attack in local resolvers leveraging BrightData proxy network.</p>
+                <a class="btn btn-sm" target="_blank" rel="noopener" href="https://drive.google.com/file/d/1kuTSIHuNUYxmIKbR6MsSg3znMqx55mCP/view"><i class="fas fa-file-alt"></i> Report</a>
+            </article>
+            <!--<article class="card project reveal">
+                <span class="when">2021</span>
+                <h3>Understanding DNSSEC Debugging Patterns using DNSViz</h3>
+                <p>Md. Ishtiaq Ashiq, Casey Deccio, and Taejoong Chung. Presented in <i>36th DNS-OARC Workshop</i>, Virtual, Nov 2021</p>
+                <a class="btn btn-sm" target="_blank" rel="noopener" href="https://indico.dns-oarc.net/event/40/contributions/891/attachments/857/1555/DNS-OARC-final.pdf"><i class="fas fa-file-powerpoint"></i> Slide</a>
+            </article>-->
+            <article class="card project reveal">
+                <span class="when">2021</span>
+                <h3>Transferability of Adversarial Training in Text Domain</h3>
+                <p>Conducted a study to check transferability of adversarial training across popular adversarial frameworks; Framework: PyTorch.</p>
+                <a class="btn btn-sm" target="_blank" rel="noopener" href="https://github.com/Ashiq5/AdvTrainingExperiment"><i class="fab fa-github"></i> Code</a>
+            </article>
+            <article class="card project reveal">
+                <span class="when">2021</span>
+                <h3>Robustness Analysis of a Web Honeypot</h3>
+                <p>Demonstrated common web vulnerabilities in a popular web honeypot framework (SNARE-TANNER).</p>
+                <a class="btn btn-sm" target="_blank" rel="noopener" href="https://drive.google.com/file/d/1-FuDy-8xTE2TCRVV2RDuusnhAiLdgMeO/view?usp=sharing"><i class="fas fa-file-alt"></i> Report</a>
+            </article>
         </div>
     </section>
 
     <!-- Skills -->
-    <section id="skills" class="six cover">
-        <div class="container">
-            <header>
-                <h2>Skills</h2>
-            </header>
-            <ul class="pubs-list">
-                <li class="pubs-heading"><h4>Languages</h4></li>
-                <ul class="job-element-list">
-                    <li class="pubs-element">
-                        Python, Kotlin, TypeScript, Java, C++, C, JavaScript, HTML, CSS, Assembly (x86), familiar with R and Go
-                    </li>
-                </ul>
-                <li class="pubs-heading"><h4>Frameworks and Technologies</h4></li>
-                <ul class="job-element-list">
-                    <li class="pubs-element">
-                        Django Rest, FastAPI, React, Apache Spark, PyTorch, Node.js, Flask, Tensorflow, familiar with Android
-                    </li>
-                </ul>
-                <li class="pubs-heading"><h4>DBMS</h4></li>
-                <ul class="job-element-list">
-                    <li class="pubs-element">
-                        Oracle SQL, PostgreSQL, MongoDB, Redis, Elasticsearch
-                    </li>
-                </ul>
-                <li class="pubs-heading"><h4>Tools</h4></li>
-                <ul class="job-element-list">
-                    <li class="pubs-element">
-                        Docker, Vagrant, Hugo, Gulp, Buck, AWS (EC2, S3, SES), Grafana, Celery, JSP-servlets etc.
-<!--                        Munin, Nagios, queryperf, zDNS, BIND, Postfix, (S3, EC2), Gunicorn, Apache/Nginx, NS2, NS3 -->
-                    </li>
-                </ul>
-                <li class="pubs-heading"><h4>VCS</h4></li>
-                <ul class="job-element-list">
-                    <li class="pubs-element">
-                        Git, Sapling
-                    </li>
-                </ul>
-            </ul>
+    <section id="skills" class="section">
+        <header class="section-head reveal">
+            <span class="section-icon"><i class="fas fa-asterisk"></i></span>
+            <h2>Skills</h2>
+        </header>
+        <div class="card skills reveal">
+            <div class="skill-row">
+                <h3><i class="fas fa-code"></i> Languages</h3>
+                <div class="tags">
+                    <span>Python</span><span>Kotlin</span><span>TypeScript</span><span>Java</span><span>C++</span><span>C</span><span>JavaScript</span><span>HTML</span><span>CSS</span><span>Assembly (x86)</span><span class="soft">familiar with R and Go</span>
+                </div>
+            </div>
+            <div class="skill-row">
+                <h3><i class="fas fa-layer-group"></i> Frameworks and Technologies</h3>
+                <div class="tags">
+                    <span>Django Rest</span><span>FastAPI</span><span>React</span><span>Apache Spark</span><span>PyTorch</span><span>Node.js</span><span>Flask</span><span>Tensorflow</span><span class="soft">familiar with Android</span>
+                </div>
+            </div>
+            <div class="skill-row">
+                <h3><i class="fas fa-database"></i> DBMS</h3>
+                <div class="tags">
+                    <span>Oracle SQL</span><span>PostgreSQL</span><span>MongoDB</span><span>Redis</span><span>Elasticsearch</span>
+                </div>
+            </div>
+            <div class="skill-row">
+                <h3><i class="fas fa-tools"></i> Tools</h3>
+                <div class="tags">
+                    <span>Docker</span><span>Vagrant</span><span>Hugo</span><span>Gulp</span><span>Buck</span><span>AWS (EC2, S3, SES)</span><span>Grafana</span><span>Celery</span><span>JSP-servlets</span><span class="soft">etc.</span>
+                    <!-- Munin, Nagios, queryperf, zDNS, BIND, Postfix, (S3, EC2), Gunicorn, Apache/Nginx, NS2, NS3 -->
+                </div>
+            </div>
+            <div class="skill-row">
+                <h3><i class="fas fa-code-branch"></i> VCS</h3>
+                <div class="tags">
+                    <span>Git</span><span>Sapling</span>
+                </div>
+            </div>
         </div>
     </section>
 
     <!-- Teaching -->
-    <section id="teaching" class="seven cover">
-        <div class="container">
-            <header>
-                <h2>Teaching</h2>
-            </header>
-            <ul class="pubs-list">
-                <li class="pubs-heading"><h4>Virginia Tech</h4></li>
-                <ul class="pubs-element-list">
-                    <li class="pubs-element">
-                        <b>Intermediate Software Design</b><br>
-                        Summer 2023 (Term I)
-                    </li>
-                </ul>
+    <section id="teaching" class="section">
+        <header class="section-head reveal">
+            <span class="section-icon"><i class="fas fa-chalkboard-teacher"></i></span>
+            <h2>Teaching</h2>
+        </header>
+        <div class="card teach reveal">
+            <h3 class="teach-school"><i class="fas fa-university"></i> Virginia Tech</h3>
+            <ul class="course-list">
+                <li><b>Intermediate Software Design</b><span class="muted">Summer 2023 (Term I)</span></li>
             </ul>
-            <ul class="pubs-list">
-                <li class="pubs-heading"><h4>United International University</h4></li>
-                <ul class="pubs-element-list">
-                    <li class="pubs-element">
-                        <b>Network Security</b><br>
-                        Fall 2019, Spring 2020, Summer 2020, Fall 2020
-                    </li>
-                    <li class="pubs-element">
-                        <b>Object Oriented Programming</b><br>
-                        Fall 2019, Spring 2020, Summer 2020, Fall 2020
-                    </li>
-                    <li class="pubs-element">
-                        <b>Object Oriented Programming Laboratory</b><br>
-                        Fall 2019, Spring 2020, Summer 2020
-                    </li>
-                    <li class="pubs-element">
-                        <b>Structured Programming Language Laboratory</b><br>
-                        Fall 2020
-                    </li>
-                    <li class="pubs-element">
-                        <b>Artificial Intelligence Laboratory</b><br>
-                        Fall 2019
-                    </li>
-
-                </ul>
+        </div>
+        <div class="card teach reveal">
+            <h3 class="teach-school"><i class="fas fa-university"></i> United International University</h3>
+            <ul class="course-list">
+                <li><b>Network Security</b><span class="muted">Fall 2019, Spring 2020, Summer 2020, Fall 2020</span></li>
+                <li><b>Object Oriented Programming</b><span class="muted">Fall 2019, Spring 2020, Summer 2020, Fall 2020</span></li>
+                <li><b>Object Oriented Programming Laboratory</b><span class="muted">Fall 2019, Spring 2020, Summer 2020</span></li>
+                <li><b>Structured Programming Language Laboratory</b><span class="muted">Fall 2020</span></li>
+                <li><b>Artificial Intelligence Laboratory</b><span class="muted">Fall 2019</span></li>
             </ul>
         </div>
     </section>
 
     <!-- Professional Services -->
-    <section id="prof-services" class="eight cover">
-        <div class="container">
-            <header>
-                <h2>Professional Services</h2>
-            </header>
-            <ul class="pubs-element-list">
-                <li class="pubs-element">
-                    External Reviewer<br>
-                    ACM Transactions on Privacy and Security
-                </li>
-                <li class="pubs-element">
-                    Reviewer, <b>Artifact Evaluation Committee</b><br>
-                    Network and Distributed System Security (NDSS) Symposium 2026
-                </li>
-                <li class="pubs-element">
-                    Reviewer, <b>Artifact Evaluation Committee</b><br>
-                    USENIX Security Symposium 2025
-                </li>
-                <li class="pubs-element">
-                    Reviewer, <b>Shadow Technical Program Committee</b><br>
-                    Internet Measurement Conference 2022
-                </li>
-            </ul>
-        </div>
+    <section id="prof-services" class="section">
+        <header class="section-head reveal">
+            <span class="section-icon"><i class="fas fa-server"></i></span>
+            <h2>Professional Services</h2>
+        </header>
+        <ul class="icon-list reveal">
+            <li><i class="fas fa-glasses"></i><div>External Reviewer<br><span class="muted">ACM Transactions on Privacy and Security</span></div></li>
+            <li><i class="fas fa-clipboard-check"></i><div>Reviewer, <b>Artifact Evaluation Committee</b><br><span class="muted">Network and Distributed System Security (NDSS) Symposium 2026</span></div></li>
+            <li><i class="fas fa-clipboard-check"></i><div>Reviewer, <b>Artifact Evaluation Committee</b><br><span class="muted">USENIX Security Symposium 2025</span></div></li>
+            <li><i class="fas fa-users"></i><div>Reviewer, <b>Shadow Technical Program Committee</b><br><span class="muted">Internet Measurement Conference 2022</span></div></li>
+        </ul>
     </section>
 
     <!-- Awards -->
-    <section id="awards" class="nine cover">
-        <div class="container">
-            <header>
-                <h2>Awards & Achievements</h2>
-            </header>
-            <ul class="pubs-element-list">
-                <li class="pubs-element">
-                    Our MTA-STS research got selected for CCI Research Showcase, 2025.
-                </li>
-                <li class="pubs-element">
-                    Awarded <b>University Merit List Scholarship</b> and <b>Dean’s List Scholarship</b> for academic
-                    performance at BUET
-                </li>
-                <li class="pubs-element">Contributed to 3 open-source projects: <a target="_blank"
-                                                                                   href="https://github.com/mail-in-a-box/mailinabox">Mail-in-a-Box</a>,
-                    <a target="_blank" href="https://github.com/iredmail/iRedAPD">iRedAPD</a>, <a target="_blank"
-                                                                                                  href="https://github.com/QData/TextAttack">TextAttack</a>
-                </li>
-            </ul>
-        </div>
+    <section id="awards" class="section">
+        <header class="section-head reveal">
+            <span class="section-icon"><i class="fas fa-award"></i></span>
+            <h2>Awards &amp; Achievements</h2>
+        </header>
+        <ul class="icon-list reveal">
+            <li><i class="fas fa-star"></i><div>Our MTA-STS research got selected for CCI Research Showcase, 2025.</div></li>
+            <li><i class="fas fa-medal"></i><div>Awarded <b>University Merit List Scholarship</b> and <b>Dean’s List Scholarship</b> for academic performance at BUET</div></li>
+            <li><i class="fab fa-osi"></i><div>Contributed to 3 open-source projects:
+                <a target="_blank" rel="noopener" href="https://github.com/mail-in-a-box/mailinabox">Mail-in-a-Box</a>,
+                <a target="_blank" rel="noopener" href="https://github.com/iredmail/iRedAPD">iRedAPD</a>,
+                <a target="_blank" rel="noopener" href="https://github.com/QData/TextAttack">TextAttack</a></div></li>
+        </ul>
     </section>
 
-</div>
+    <footer class="footer">
+        <p>Managed by Mohammad Ishtiaq Ashiq Khan</p>
+        <a href="#intro" class="to-top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></a>
+    </footer>
+</main>
 
-<!-- Footer -->
-<div id="footer">
-    <!-- Copyright -->
-    <ul class="copyright">
-        <!-- <li>&copy; Untitled. All rights reserved.</li> -->
-        <li>Managed by Mohammad Ishtiaq Ashiq Khan</li>
-        <li>Powered by the Prologue theme from <a target="_blank" href="http://html5up.net">HTML5 UP</a></li>
-    </ul>
-</div>
-
-<!-- Scripts -->
-<script src="assets/js/jquery.min.js"></script>
-<script src="assets/js/jquery.scrolly.min.js"></script>
-<script src="assets/js/jquery.scrollex.min.js"></script>
-<script src="assets/js/browser.min.js"></script>
-<script src="assets/js/breakpoints.min.js"></script>
-<script src="assets/js/util.js"></script>
-<script src="assets/js/main.js"></script>
+<script src="assets/js/charm.js"></script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7c2a95bc173e4e6d9c412206d5a7dcec"}'></script><!-- End Cloudflare Web Analytics -->
 
 </body>
