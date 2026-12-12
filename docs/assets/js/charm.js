@@ -2,6 +2,15 @@
     const root = document.documentElement;
     const body = document.body;
 
+    // 24-hour cache busting for local images
+    const cacheDay = window.__CACHE_DAY__ || Math.floor(Date.now() / 86400000);
+    document.querySelectorAll('img[src^="images/"]').forEach(function (img) {
+        const src = img.getAttribute('src');
+        if (src && src.indexOf('?v=') === -1) {
+            img.setAttribute('src', src + '?v=' + cacheDay);
+        }
+    });
+
     // Theme toggle
     function syncThemeUI(theme) {
         const isDark = theme === 'dark';

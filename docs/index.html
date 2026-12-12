@@ -10,7 +10,7 @@
     <meta name="msapplication-TileColor" content="#da532c">
     <meta name="theme-color" content="#fbf9f5">
 
-    <!-- Set theme before first paint to prevent flash -->
+    <!-- Set theme before first paint and compute 24-hour cache-busting token -->
     <script>
         (function () {
             try {
@@ -19,6 +19,7 @@
                 document.documentElement.setAttribute('data-theme', t);
             } catch (e) {}
         })();
+        window.__CACHE_DAY__ = Math.floor(Date.now() / 86400000);
     </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,7 +28,10 @@
           href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap">
     <link rel="stylesheet" href="assets/css/fontawesome-all.min.css"/>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-    <link rel="stylesheet" href="assets/css/charm.css"/>
+    <script>
+        document.write('<link rel="stylesheet" href="assets/css/charm.css?v=' + window.__CACHE_DAY__ + '"/>');
+    </script>
+    <noscript><link rel="stylesheet" href="assets/css/charm.css"/></noscript>
 </head>
 
 <body>
@@ -468,7 +472,10 @@
     </footer>
 </main>
 
-<script src="assets/js/charm.js"></script>
+<script>
+    document.write('<script src="assets/js/charm.js?v=' + window.__CACHE_DAY__ + '"><\/script>');
+</script>
+<noscript><script src="assets/js/charm.js"></script></noscript>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7c2a95bc173e4e6d9c412206d5a7dcec"}'></script><!-- End Cloudflare Web Analytics -->
 
 </body>
